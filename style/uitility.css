@@ -1,0 +1,40 @@
+.border{
+    /* border: 2px solid red; */
+    margin: 3px;
+}
+.flex{
+    display: flex;
+}
+.justify-center{
+    justify-content: center;
+}
+.justify-between{
+    justify-content: space-between;
+}
+.items-center{
+    align-items: center;
+}
+
+
+
+
+/* Scrollbar */
+.right::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Scrollbar background */
+.right::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Scrollbar moving part */
+.right::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+/* When hovering scrollbar */
+.right::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}

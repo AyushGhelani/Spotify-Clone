@@ -1,0 +1,42 @@
+.play-btn{
+    width: 45px;
+    height: 45px;
+    background-color: #1ED760;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease;
+    position: absolute;
+    right: 10px;
+    top: 120px;
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: transform .3s ease, filter .3s ease;
+}
+
+
+
+.play-btn img{
+    width: 22px;
+    height: 22px;
+}
+
+.box:hover .play-btn{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+.box:hover .play-btn:hover{
+    transform: translateY(0) scale(1.05);
+    filter: brightness(1.1);
+}
+
+
+/*  */
