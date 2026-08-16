@@ -3,8 +3,8 @@
 console.log("This is form js")
 
 async function getSongs() {
-    let a = await fetch("/songs")
-    let responce = await a.text();
+    let a = await fetch("/songs.json")
+    let responce = await a.json();
     let div = document.createElement("div")
     div.innerHTML = responce;
     let as = div.getElementsByTagName("a")
@@ -16,8 +16,8 @@ async function getSongs() {
     return songs 
 }
 async function getPoster() {
-    let a = await fetch("/images/poster")
-    let responce = await a.text();
+    let a = await fetch("/images/poster.json")
+    let responce = await a.json();
     let div = document.createElement("div")
     div.innerHTML = responce;
     let as = div.getElementsByTagName("a")
@@ -30,8 +30,8 @@ async function getPoster() {
 
 }
 async function getSinger() {
-    let a = await fetch("/images/singer")
-    let responce = await a.text();
+    let a = await fetch("/images/singer.json")
+    let responce = await a.json();
     let div = document.createElement("div")
     div.innerHTML = responce;
     let as = div.getElementsByTagName("a")
@@ -45,8 +45,8 @@ async function getSinger() {
 }
 async function getSongNames() {
 
-    let a = await fetch("/names/songname.txt");
-    let response = await a.text();
+    let a = await fetch("/names/songname.json");
+    let response = await a.json();
     let songNames = response.split("\n");
 
     let names = [];
@@ -62,8 +62,8 @@ async function getSongNames() {
 }
 async function getArtistNames() {
 
-    let a = await fetch("/names/artist.txt");
-    let response = await a.text();
+    let a = await fetch("/names/artist.json");
+    let response = await a.json();
     let artistNames = response.split("\n");
 
     let names = [];
@@ -79,8 +79,8 @@ async function getArtistNames() {
 }
 async function getSingerNames() {
 
-    let a = await fetch("/names/singername.txt");
-    let response = await a.text();
+    let a = await fetch("/names/singername.json");
+    let response = await a.json();
     let artistNames = response.split("\n");
 
     let names = [];
