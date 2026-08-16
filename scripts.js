@@ -3,7 +3,7 @@
 console.log("This is form js")
 
 async function getSongs() {
-    let a = await fetch("http://10.10.4.50:3000/songs")
+    let a = await fetch("/songs")
     let responce = await a.text();
     let div = document.createElement("div")
     div.innerHTML = responce;
@@ -16,7 +16,7 @@ async function getSongs() {
     return songs 
 }
 async function getPoster() {
-    let a = await fetch("http://10.10.4.50:3000/images/poster")
+    let a = await fetch("/images/poster")
     let responce = await a.text();
     let div = document.createElement("div")
     div.innerHTML = responce;
@@ -30,7 +30,7 @@ async function getPoster() {
 
 }
 async function getSinger() {
-    let a = await fetch("http://10.10.4.50:3000/images/singer")
+    let a = await fetch("/images/singer")
     let responce = await a.text();
     let div = document.createElement("div")
     div.innerHTML = responce;
@@ -45,7 +45,7 @@ async function getSinger() {
 }
 async function getSongNames() {
 
-    let a = await fetch("http://10.10.4.50:3000/names/songname.txt");
+    let a = await fetch("/names/songname.txt");
     let response = await a.text();
     let songNames = response.split("\n");
 
@@ -62,7 +62,7 @@ async function getSongNames() {
 }
 async function getArtistNames() {
 
-    let a = await fetch("http://10.10.4.50:3000/names/artist.txt");
+    let a = await fetch("/names/artist.txt");
     let response = await a.text();
     let artistNames = response.split("\n");
 
@@ -79,7 +79,7 @@ async function getArtistNames() {
 }
 async function getSingerNames() {
 
-    let a = await fetch("http://10.10.4.50:3000/names/singername.txt");
+    let a = await fetch("/names/singername.txt");
     let response = await a.text();
     let artistNames = response.split("\n");
 
