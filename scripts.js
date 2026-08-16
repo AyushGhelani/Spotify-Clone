@@ -43,7 +43,7 @@ async function getSinger() {
     //     const element = as[idx];
     //     if (element.href.endsWith(".jpg")) singer.push(element.href)
     // }
-    let singers = responce.map(name => "/images/singer/" + name.trim());
+    let singer = responce.map(name => "/images/singer/" + name.trim());
     return singer
 
 }
@@ -63,7 +63,7 @@ async function getSongNames() {
 async function getArtistNames() {
 
     let a = await fetch("/names/artist.json");
-    let response = await a.json();
+    let responce = await a.json();
 
     // let names = [];
 
@@ -167,7 +167,7 @@ async function main() {
             <button>
                 <img class="make-gray" src="images/playbar/create2.svg">
             </button>
-        </divspan
+        </div>
     `;
 
         currtime.innerText = "00:00";
