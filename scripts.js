@@ -46,8 +46,9 @@ async function getSinger() {
 async function getSongNames() {
 
     let a = await fetch("/names/songname.json");
-    let response = await a.json();
-    let songNames = response.split("\n");
+    // let response = await a.json();
+    // let songNames = response.split("\n");
+    let songNames =await a.json();
 
     let names = [];
 
