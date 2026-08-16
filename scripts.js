@@ -5,41 +5,45 @@ console.log("This is form js")
 async function getSongs() {
     let a = await fetch("/songs.json")
     let responce = await a.json();
-    let div = document.createElement("div")
-    div.innerHTML = responce;
-    let as = div.getElementsByTagName("a")
-    let songs = []
-    for (let idx = 0; idx < as.length; idx++) {
-        const element = as[idx];
-        if (element.href.endsWith(".mp3")) songs.push(element.href)
-    }
+    // let div = document.createElement("div")
+    // div.innerHTML = responce;
+    // let as = div.getElementsByTagName("a")
+    // let songs = []
+    // for (let idx = 0; idx < as.length; idx++) {
+    //     const element = as[idx];
+    //     if (element.href.endsWith(".mp3")) songs.push(element.href)
+    // }
+    let songs = songNames.map(name => "/songs/" + name);
+
     return songs 
 }
 async function getPoster() {
     let a = await fetch("/images/poster.json")
     let responce = await a.json();
-    let div = document.createElement("div")
-    div.innerHTML = responce;
-    let as = div.getElementsByTagName("a")
-    let posters = []
-    for (let idx = 0; idx < as.length; idx++) {
-        const element = as[idx];
-        if (element.href.endsWith(".jpg")) posters.push(element.href)
-    }
+    // let div = document.createElement("div")
+    // div.innerHTML = responce;
+    // let as = div.getElementsByTagName("a")
+    // let posters = []
+    // for (let idx = 0; idx < as.length; idx++) {
+    //     const element = as[idx];
+    //     if (element.href.endsWith(".jpg")) posters.push(element.href)
+    // }
+    let posters = posterNames.map(name => "/images/poster/" + name.trim());
     return posters
 
 }
 async function getSinger() {
     let a = await fetch("/images/singer.json")
     let responce = await a.json();
-    let div = document.createElement("div")
-    div.innerHTML = responce;
-    let as = div.getElementsByTagName("a")
-    let singer = []
-    for (let idx = 0; idx < as.length; idx++) {
-        const element = as[idx];
-        if (element.href.endsWith(".jpg")) singer.push(element.href)
-    }
+    // let div = document.createElement("div")
+    // div.innerHTML = responce;
+    // let as = div.getElementsByTagName("a")
+    // let singer = []
+    // for (let idx = 0; idx < as.length; idx++) {
+    //     const element = as[idx];
+    //     if (element.href.endsWith(".jpg")) singer.push(element.href)
+    // }
+    let singers = singerNames.map(name => "/images/singer/" + name.trim());
     return singer
 
 }
@@ -50,49 +54,48 @@ async function getSongNames() {
     // let songNames = response.split("\n");
     let songNames =await a.json();
 
-    let names = [];
-
-    for (let idx = 0; idx < songNames.length; idx++) {
-
-        let name = songNames[idx].trim();
-        if (name !== "") names.push(name);
-
-    }
-    // console.log(names);
+    // 
+    let names = songNames
+        .map(name => name.trim())
+        .filter(name => name !== "");
     return names;
 }
 async function getArtistNames() {
 
     let a = await fetch("/names/artist.json");
     let response = await a.json();
-    let artistNames = response.split("\n");
 
-    let names = [];
+    // let names = [];
 
-    for (let idx = 0; idx < artistNames.length; idx++) {
+    // for (let idx = 0; idx < artistNames.length; idx++) {
 
-        let name = artistNames[idx].trim();
-        if (name !== "") names.push(name);
+    //     let name = artistNames[idx].trim();
+    //     if (name !== "") names.push(name);
 
-    }
-    // console.log(names);
+    // }
+
+    let names = artistNames
+        .map(name => name.trim())
+        .filter(name => name !== "");
     return names;
 }
 async function getSingerNames() {
 
     let a = await fetch("/names/singername.json");
     let response = await a.json();
-    let artistNames = response.split("\n");
 
-    let names = [];
+    // let names = [];
 
-    for (let idx = 0; idx < artistNames.length; idx++) {
+    // for (let idx = 0; idx < artistNames.length; idx++) {
 
-        let name = artistNames[idx].trim();
-        if (name !== "") names.push(name);
+    //     let name = artistNames[idx].trim();
+    //     if (name !== "") names.push(name);
 
-    }
-    // console.log(names);
+    // }
+
+    let names = singerNames
+        .map(name => name.trim())
+        .filter(name => name !== "");
     return names;
 }
 
