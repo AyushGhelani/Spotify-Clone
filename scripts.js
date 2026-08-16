@@ -13,7 +13,7 @@ async function getSongs() {
     //     const element = as[idx];
     //     if (element.href.endsWith(".mp3")) songs.push(element.href)
     // }
-    let songs = songNames.map(name => "/songs/" + name);
+    let songs = responce.map(name => "/songs/" + name);
 
     return songs 
 }
@@ -28,7 +28,7 @@ async function getPoster() {
     //     const element = as[idx];
     //     if (element.href.endsWith(".jpg")) posters.push(element.href)
     // }
-    let posters = posterNames.map(name => "/images/poster/" + name.trim());
+    let posters = responce.map(name => "/images/poster/" + name.trim());
     return posters
 
 }
@@ -43,7 +43,7 @@ async function getSinger() {
     //     const element = as[idx];
     //     if (element.href.endsWith(".jpg")) singer.push(element.href)
     // }
-    let singers = singerNames.map(name => "/images/singer/" + name.trim());
+    let singers = responce.map(name => "/images/singer/" + name.trim());
     return singer
 
 }
@@ -74,7 +74,7 @@ async function getArtistNames() {
 
     // }
 
-    let names = artistNames
+    let names = responce
         .map(name => name.trim())
         .filter(name => name !== "");
     return names;
@@ -92,8 +92,7 @@ async function getSingerNames() {
     //     if (name !== "") names.push(name);
 
     // }
-
-    let names = singerNames
+    let names = response
         .map(name => name.trim())
         .filter(name => name !== "");
     return names;
